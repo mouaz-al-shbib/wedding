@@ -1,0 +1,7 @@
+services:
+  wedding:
+    build: .
+    image: wedding-invitation
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

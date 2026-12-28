@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; frame-src https://www.google.com; media-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="favicon.ico?v=1786284130">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1786284130">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FBF6EA">
+<meta name="color-scheme" content="light only">
+<title>دعوة زفاف</title>
+<meta name="description" content="بكل الحمد والشكر لله، يسعدنا دعوتكم لحفل الزفاف">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mouaz-al-shbib.github.io/wedding/women/">
+<meta property="og:title" content="دعوة زفاف">
+<meta property="og:description" content="بكل الحمد والشكر لله، يسعدنا دعوتكم لحفل الزفاف">
+<meta property="og:image" content="https://mouaz-al-shbib.github.io/wedding/assets/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دعوة زفاف">
+<meta name="twitter:description" content="بكل الحمد والشكر لله، يسعدنا دعوتكم لحفل الزفاف">
+<meta name="twitter:image" content="https://mouaz-al-shbib.github.io/wedding/assets/og-preview.jpg">
+<link rel="preload" href="fonts/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cairo-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1786552964">
+</head>
+<body>
+
+<!-- Loaded first so it still works if a later script fails -->
+<script src="js/failsafe.js?v=1786552964"></script>
+
+<!-- Intro: welcome screen, then a short video -->
+<div id="intro" class="intro" hidden>
+  <div id="introWelcome" class="intro-welcome" tabindex="0" role="button" aria-label="اضغط لفتح الدعوة">
+    <p class="intro-bismillah">بسم الله الرحمن الرحيم</p>
+    <div class="intro-center">
+      <img class="intro-olive" src="assets/olive-branch.webp" alt="" aria-hidden="true">
+      <div class="intro-seal-row">
+        <img class="intro-bird" src="assets/hummingbird-left-crop.webp" alt="" aria-hidden="true">
+        <span class="intro-seal" aria-hidden="true"><img src="assets/seal.webp" alt=""></span>
+        <img class="intro-bird" src="assets/hummingbird-right-crop.webp" alt="" aria-hidden="true">
+      </div>
+      <p class="intro-tap-hint">اضغط لفتح الدعوة</p>
+    </div>
+    <p class="intro-verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+  </div>
+  <video id="introVideo" class="intro-video" src="assets/intro-web.mp4" muted playsinline preload="auto" hidden></video>
+</div>
+
+<!-- Background decoration, filled by main.js -->
+<div class="magic" aria-hidden="true">
+  <div class="magic-halo" id="magicHalo"></div>
+  <div class="dust" id="dust"></div>
+</div>
+
+<!-- The invitation. Empty elements and data-name elements are filled from js/config.js -->
+<main id="story" class="story" hidden>
+
+  <section class="scene scene-couple" id="sceneCouple">
+    <div class="couple-frame">
+      <img class="couple-img" id="coupleImg" src="assets/couple.webp" alt="" width="900" height="1612">
+      <div class="couple-glow" aria-hidden="true"></div>
+      <p class="scroll-hint" aria-hidden="true">
+        <span>مرّر للأسفل</span>
+        <svg viewBox="0 0 24 24"><path d="M12 5v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+    </div>
+  </section>
+
+  <section class="scene scene-text" id="sceneText">
+
+    <div class="verse">
+      <img class="verse-corner verse-corner--tr" src="assets/corner-right-up.webp" alt="" aria-hidden="true">
+      <p>الحمد لله الذي ألّف بين القلوب بالمودة، وجعل من الزواج ميثاقًا تُبنى به السكينة، وتزهر به الرحمة، والصلاة والسلام على سيدنا محمد ﷺ، خير من دعا إلى الفضائل، وأرشد أمته إلى بناء البيوت على العفاف والمودة، وإشهار النكاح وإعلانه.</p>
+    </div>
+
+    <img class="scene-divider" src="assets/olive-branch.webp" alt="">
+
+    <div class="verse">
+      <p>بكل الحمد والشكر لله تعالى، وعلى بركة الله، يتشرف</p>
+      <p class="verse-family" data-name="groomFamily">عائلة العريس</p>
+      <p data-name="groomParents">أسرة السيد (اسم والد العريس)</p>
+      <p>بدعوتكم لمشاركتهم فرحتهم الغالية، بمناسبة زفاف ابنهم</p>
+      <p class="verse-family" data-name="groom">العريس</p>
+    </div>
+
+    <img class="scene-divider" src="assets/olive-branch.webp" alt="">
+
+    <div class="verse">
+      <p>على كريمة الأستاذ</p>
+      <p class="verse-family" data-name="brideFather">(اسم والد العروس)</p>
+      <p class="verse-family" data-name="bride">العروس</p>
+    </div>
+
+    <img class="scene-divider" src="assets/olive-branch.webp" alt="">
+
+    <div class="verse">
+      <img class="verse-corner verse-corner--bl" src="assets/corner-left-down.webp" alt="" aria-hidden="true">
+      <p>في ليلةٍ نسأل الله أن يجعلها ليلة مباركة، وأن يكتب فيها تمام الفرح، ودوام الألفة، وأن يجمع بين العروسين على خير، ويرزقهما حياةً عامرةً بالسكن والمودة والرحمة.</p>
+      <p>تشريفكم لنا يزيد الفرح بهاءً، وحضوركم يكتمل به السرور، ودعاؤكم للعروسين أجمل ما يُهدى.</p>
+    </div>
+
+  </section>
+
+  <section class="scene scene-names" id="sceneNames">
+    <h1 class="royal-name" id="groomName" data-name="groom">العريس</h1>
+    <div class="names-amp">
+      <img src="assets/hummingbird-left.webp" alt="" class="names-amp-bird" aria-hidden="true">
+      <img src="assets/olive-branch.webp" alt="" class="names-amp-ornament">
+      <img src="assets/hummingbird-right.webp" alt="" class="names-amp-bird" aria-hidden="true">
+    </div>
+    <h1 class="royal-name" id="brideName" data-name="bride">العروس</h1>
+    <p class="names-date" id="namesDate"></p>
+    <p class="names-time" id="namesTime"></p>
+  </section>
+
+  <section class="scene scene-countdown" id="sceneCountdown">
+    <h2 class="scene-title">ما تبقّى على الفرح</h2>
+    <div class="cd-grid">
+      <div class="cd-cell"><span class="cd-num" id="cdD">٠٠</span><span class="cd-label">يوم</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cdH">٠٠</span><span class="cd-label">ساعة</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cdM">٠٠</span><span class="cd-label">دقيقة</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cdS">٠٠</span><span class="cd-label">ثانية</span></div>
+    </div>
+  </section>
+
+  <section class="scene scene-schedule" id="sceneSchedule">
+    <h2 class="scene-title">برنامج اليوم</h2>
+    <ol class="schedule-list" id="scheduleList"></ol>
+  </section>
+
+  <section class="scene scene-venue" id="sceneVenue">
+    <h2 class="scene-title">المكان</h2>
+    <p class="venue-hall" id="venueHall"></p>
+    <p class="venue-city" id="venueCity"></p>
+    <div class="venue-map-frame">
+      <img class="map-corner map-corner--tr" src="assets/corner-right-up.webp" alt="" aria-hidden="true">
+      <img class="map-corner map-corner--bl" src="assets/corner-left-down.webp" alt="" aria-hidden="true">
+      <iframe id="venueMap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة القاعة"></iframe>
+    </div>
+  </section>
+
+  <section class="scene scene-closing" id="sceneClosing">
+    <div class="closing-medallion">
+      <img class="closing-couple" src="assets/couple.webp" alt="" width="900" height="1612">
+    </div>
+    <p class="closing-dua">بارك الله لهما، وبارك عليهما، وجمع بينهما في خير.</p>
+    <img class="scene-divider closing-olive" src="assets/olive-branch.webp" alt="">
+    <h2 class="closing-thanks">شكرًا لمشاركتكم فرحتنا</h2>
+    <p class="closing-reminder" id="closingReminder"></p>
+    <img class="closing-seal" src="assets/seal.webp" alt="" aria-hidden="true">
+  </section>
+
+</main>
+
+<!-- Background music -->
+<button id="musicBtn" class="music-btn" type="button" aria-pressed="false" aria-label="تشغيل/إيقاف الموسيقى" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+</button>
+<audio id="bgMusic" src="assets/music-web.m4a" loop preload="metadata" playsinline></audio>
+
+<script src="js/guard.js?v=1786552964"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/config.js?v=1786552965"></script>
+<script src="js/main.js?v=1786552965"></script>
+</body>
+</html>
