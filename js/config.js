@@ -10,7 +10,7 @@ const CONFIG = {
     groom: "العريس",
     bride: "العروس",
     groomFamily: "عائلة العريس",
-    groomParents: "أسرة السيد (اسم والد العريس)",
+    groomFather: "(اسم والد العريس)",
     brideFather: "(اسم والد العروس)"
   },
 
