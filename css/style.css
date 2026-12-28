@@ -1,6 +1,6 @@
 /* Colours and fonts used across the site */
 :root{
-  color-scheme: light only;
+  color-scheme: light dark;
   --night:#FBF6EA;
   --night-deep:#F3E7C4;
   --night-soft:#F6EFDC;
@@ -10,6 +10,11 @@
   --ivory:#4A3F2D;
   --ivory-dim:#6E6353;
   --sage:#6E6B47;
+  --panel:rgba(243,231,196,.55);
+  --panel-edge:rgba(255,255,255,.5);
+  --button:rgba(251,246,234,.82);
+  --scrollbar:#CDB66C;
+  --name-gradient:linear-gradient(160deg,#F2DFA0 4%,#D9BC6A 22%,#C9A227 46%,#A8811F 74%,#7A5E15 100%);
 
   --f-display:'ArefRuqaa', serif;
   --f-body:'Amiri', serif;
@@ -20,6 +25,27 @@
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 
+/* Dark mode: follows the device setting. The names above describe the light
+   theme's roles, so here "night" is still the background and "ivory" the text.
+   Having our own dark theme also stops phones from darkening the page badly. */
+@media (prefers-color-scheme:dark){
+  :root{
+    --night:#19150F;
+    --night-deep:#211B12;
+    --night-soft:#2B2418;
+    --gold-bright:#E0BF69;
+    --gold-deep:#DDBE72;
+    --ivory:#EFE6D3;
+    --ivory-dim:#BDB19A;
+    --sage:#ADA97C;
+    --panel:rgba(62,51,31,.55);
+    --panel-edge:rgba(255,255,255,.06);
+    --button:rgba(43,36,24,.85);
+    --scrollbar:#6B5A2C;
+    --name-gradient:linear-gradient(160deg,#FFF1C4 4%,#F0D68E 30%,#DDB84E 62%,#C39A33 100%);
+  }
+}
+
 @font-face{ font-family:'ArefRuqaa'; src:url('../fonts/aref-ruqaa-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
 @font-face{ font-family:'ArefRuqaa'; src:url('../fonts/aref-ruqaa-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
 @font-face{ font-family:'Amiri'; src:url('../fonts/amiri-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
@@ -28,7 +54,7 @@
 @font-face{ font-family:'Cairo'; src:url('../fonts/cairo-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
 
 *,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; overflow-x:hidden; scrollbar-color:#CDB66C var(--night); }
+html{ scroll-behavior:smooth; overflow-x:hidden; scrollbar-color:var(--scrollbar) var(--night); }
 body{
   margin:0;
   background:var(--night);
@@ -230,7 +256,7 @@ body::before{
 }
 @supports (background-clip:text) or (-webkit-background-clip:text){
   .royal-name{
-    background:linear-gradient(160deg,#F2DFA0 4%,#D9BC6A 22%,#C9A227 46%,#A8811F 74%,#7A5E15 100%);
+    background:var(--name-gradient);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
 }
@@ -321,7 +347,8 @@ body::before{
   overflow:hidden;
   box-shadow:0 24px 60px -24px rgba(74,63,45,.30);
 }
-.map-link{ position:absolute; inset:0; }
+.map-link{ position:absolute; inset:0; color:var(--gold-deep); }
+.map-link circle{ fill:var(--night); }
 .map-link svg{
   position:absolute; left:50%; top:50%; width:34px;
   transform:translate(-50%,-100%); /* the tip marks the spot */
@@ -380,8 +407,8 @@ body::before{
   border-radius:18px;
   padding:16px 24px;
   margin-top:32px;
-  background:rgba(243,231,196,.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  background:var(--panel);
+  box-shadow:inset 0 1px 0 var(--panel-edge);
 }
 .closing-olive{
   width:min(300px, 66vw);
@@ -394,7 +421,7 @@ body::before{
   position:fixed; top:18px; inset-inline-end:18px; z-index:50;
   width:44px; height:44px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
-  background:rgba(251,246,234,.82);
+  background:var(--button);
   border:1px solid rgba(201,162,39,.55);
   color:var(--gold-deep);
   backdrop-filter:blur(6px);
@@ -477,4 +504,10 @@ body.story-open .magic{ opacity:1; }
 
 @media (prefers-reduced-motion: reduce){
   .magic{ display:none; }
+}
+
+/* Dark mode: soften the pictures and the map */
+@media (prefers-color-scheme:dark){
+  .couple-img, .closing-couple{ filter:brightness(.9); }
+  .venue-map-frame iframe{ filter:invert(.9) hue-rotate(180deg) saturate(.7); }
 }

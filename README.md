@@ -22,6 +22,12 @@ docker compose up --build -d
 
 Open <http://localhost:8080/men/> or <http://localhost:8080/women/>. Stop it with `docker compose down`.
 
+Or run the ready-made image from GitHub, without downloading the code:
+
+```sh
+docker run --rm -p 8080:8080 ghcr.io/mouaz-al-shbib/wedding:latest
+```
+
 Without Docker, using Python:
 
 ```sh
@@ -37,7 +43,7 @@ To test on a phone on the same Wi-Fi, open `http://<computer-ip>:8080/men/`.
 | Names, date, times, venues, map locations, schedule, messages | `js/config.js` |
 | Other invitation text | `men/index.html` **and** `women/index.html` |
 | Link preview (title, image, address) | the `og:` and `twitter:` tags in both pages |
-| Colours and fonts | the variables at the top of `css/style.css` |
+| Colours (light and dark mode) and fonts | the variables at the top of `css/style.css` |
 
 The names in this repository are placeholders. Set your own in the `names` block of `js/config.js`. Think twice before publishing real names in a public repository.
 
@@ -58,6 +64,7 @@ js/guard.js          Discourages casual copying of images and text
 js/vendor/           GSAP and ScrollTrigger (animation library)
 assets/, fonts/      Images, video, music and Arabic fonts
 Dockerfile, docker/  nginx image for running the site locally
+.github/workflows/   Builds, tests and publishes the Docker image
 ```
 
 ## Publish on GitHub Pages
@@ -69,8 +76,13 @@ In the repository, open **Settings > Pages**, choose **Deploy from a branch**, t
 
 If the repository name changes, update the `og:` and `twitter:` addresses in both pages.
 
+## Docker image on GitHub
+
+Every push to `main` builds the image, checks that the site works in it and publishes it to the GitHub Container Registry. See the **Actions** tab for results. The website itself is served by GitHub Pages, which does not use Docker.
+
 ## Accessibility and fallbacks
 
+- Light and dark mode follow the visitor's device setting.
 - Visitors who prefer reduced motion get the invitation without animations.
 - If the video cannot play, the invitation opens by itself.
 - Pages ask search engines not to index them, but anyone with a link can open them.

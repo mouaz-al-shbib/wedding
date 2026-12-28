@@ -220,11 +220,10 @@
       fadeUp(verse, verse, { duration: 1.1 });
     });
     document.querySelectorAll("#sceneText .scene-divider").forEach(function (d) {
-      gsap.to(d, {
+      gsap.fromTo(d, { scale: 0.6 }, {
         scrollTrigger: { trigger: d, start: "top 88%" },
         opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power2.out"
       });
-      gsap.from(d, { scale: 0.6, scrollTrigger: { trigger: d, start: "top 88%" }, duration: 0.9, ease: "power2.out" });
     });
 
     var namesSeq = ["#groomName", ".names-amp-bird", ".names-amp-ornament", "#brideName", "#namesDate", "#namesTime"];
@@ -260,12 +259,11 @@
     gsap.timeline({
       scrollTrigger: { trigger: "#sceneClosing", start: "top 65%" }
     })
-      .to(".closing-medallion", { opacity: 1, y: 0, rotationY: 0, duration: 1.1, ease: "power3.out" })
-      .from(".closing-medallion", { rotationY: 30, transformPerspective: 900 }, "<")
+      // One tween per element: two tweens on the same property make it jump.
+      .fromTo(".closing-medallion", { scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.3, ease: "power2.out" })
       .to(".closing-dua, .closing-olive, .closing-thanks, .closing-reminder",
-        { opacity: 1, y: 0, duration: 1.0, ease: "power3.out", stagger: 0.22 }, "-=0.5")
-      .to(".closing-seal", { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(2.2)" }, "-=0.15")
-      .from(".closing-seal", { scale: 1.6 }, "<");
+        { opacity: 1, y: 0, duration: 1.0, ease: "power3.out", stagger: 0.22 }, "-=0.7")
+      .fromTo(".closing-seal", { scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power2.out" }, "-=0.4");
 
     ScrollTrigger.refresh();
 
