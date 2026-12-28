@@ -23,12 +23,6 @@
   // The "js" class hides elements in CSS so they can fade in on scroll.
   if (hasGsap && !reduced) document.body.classList.add("js");
 
-  // Two digits, written with Arabic numerals: 5 -> "٠٥".
-  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-  function pad2(n) {
-    return String(n).padStart(2, "0").replace(/\d/g, function (d) { return AR_DIGITS[+d]; });
-  }
-
   // The last part of the URL (/men/ or /women/) selects the data in config.js.
   var TYPE = location.pathname.replace(/\/+$/, "").split("/").pop().toLowerCase();
   if (TYPE !== "men" && TYPE !== "women") return;
@@ -42,12 +36,17 @@
       el.textContent = CONFIG.names[el.dataset.name];
     });
 
+    setText("heroDate", CONFIG.dateDisplay);
     setText("namesDate", CONFIG.dateDisplay);
     setText("namesTime", v.timeDisplay);
 
     setText("venueHall", v.hall);
     setText("venueCity", v.city);
-    if ($("venueMap")) $("venueMap").src = v.map;
+    // The map is centred on the hall, so the pin drawn over its centre marks it.
+    $("venueMap").src = "https://www.google.com/maps?ll=" + v.location + "&z=16&hl=ar&output=embed";
+    document.querySelectorAll("[data-directions]").forEach(function (link) {
+      link.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(v.location);
+    });
 
     buildSchedule();
 
@@ -176,6 +175,9 @@
         opacity: 0, y: 40, rotationX: 8, transformPerspective: 900,
         duration: instant ? 0 : 1.5, ease: "power3.out",
         onComplete: setupCoupleParallax
+      });
+      gsap.from(".hero-copy > *", {
+        opacity: 0, y: 22, duration: 1, delay: 0.5, stagger: 0.16, ease: "power3.out"
       });
     } catch (err) {}
 
@@ -326,14 +328,15 @@
     });
   }
 
-  /* ---------- Countdown (stays at zero after the wedding) ---------- */
+  /* ---------- Countdown, replaced by a message once the wedding starts ---------- */
 
   function startCountdown() {
     var target = new Date(CONFIG.weddingISO).getTime();
+    var end = new Date(CONFIG.weddingEndISO).getTime();
     var cells = { d: $("cdD"), h: $("cdH"), m: $("cdM"), s: $("cdS") };
 
     function setCell(el, val) {
-      var text = pad2(val);
+      var text = String(val).padStart(2, "0");
       if (el.textContent === text) return;
       el.textContent = text;
       el.classList.remove("tick");
@@ -341,14 +344,21 @@
       el.classList.add("tick");
     }
     function tick() {
-      var diff = Math.max(0, target - Date.now());
+      var now = Date.now();
+      if (now >= target) {
+        $("cdGrid").hidden = true;
+        setText("cdTitle", now < end ? CONFIG.duringMessage : CONFIG.afterMessage);
+        if (now >= end) clearInterval(timer);
+        return;
+      }
+      var diff = target - now;
       setCell(cells.d, Math.floor(diff / 86400000));
       setCell(cells.h, Math.floor(diff % 86400000 / 3600000));
       setCell(cells.m, Math.floor(diff % 3600000 / 60000));
       setCell(cells.s, Math.floor(diff % 60000 / 1000));
     }
+    var timer = setInterval(tick, 1000);
     tick();
-    setInterval(tick, 1000);
   }
 
   /* ---------- Background music ---------- */
@@ -383,14 +393,15 @@
       if (retryArmed) return;
       retryArmed = true;
       var evts = ["click", "touchend", "pointerdown", "keydown"];
-      function once() {
-        evts.forEach(function (e) { window.removeEventListener(e, once); });
+      function once(e) {
+        if (btn.contains(e.target)) return; // the button has its own handler
+        evts.forEach(function (name) { window.removeEventListener(name, once); });
         retryArmed = false;
         if (userStopped) return;
         audio.pause();
         play();
       }
-      evts.forEach(function (e) { window.addEventListener(e, once, { once: true, passive: true }); });
+      evts.forEach(function (e) { window.addEventListener(e, once, { passive: true }); });
     }
 
     audio.addEventListener("pause", function () {
@@ -406,23 +417,13 @@
       play();
     };
 
-    // The first tap always (re)starts the music, because some phones report it
-    // as playing while it is silent. Later taps toggle it.
-    var firstTap = true;
     btn.addEventListener("click", function () {
-      if (firstTap) {
-        firstTap = false;
-        userStopped = false;
-        audio.pause();
-        play();
-        return;
-      }
       if (audio.paused) {
         userStopped = false;
         play();
       } else {
-        audio.pause();
         userStopped = true;
+        audio.pause();
         btn.setAttribute("aria-pressed", "false");
       }
     });

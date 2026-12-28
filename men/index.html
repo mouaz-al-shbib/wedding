@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://mouaz-al-shbib.github.io/wedding/assets/og-preview.jpg">
 <link rel="preload" href="fonts/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cairo-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1786552964">
+<link rel="stylesheet" href="css/style.css?v=1786552967">
 </head>
 <body>
 
@@ -64,6 +64,11 @@
     <div class="couple-frame">
       <img class="couple-img" id="coupleImg" src="assets/couple.webp" alt="" width="900" height="1612">
       <div class="couple-glow" aria-hidden="true"></div>
+    </div>
+    <div class="hero-copy">
+      <p class="hero-label">دعوة زفاف</p>
+      <p class="hero-names"><span data-name="groom">العريس</span> <span class="hero-and">و</span> <span data-name="bride">العروس</span></p>
+      <p class="hero-date" id="heroDate"></p>
       <p class="scroll-hint" aria-hidden="true">
         <span>مرّر للأسفل</span>
         <svg viewBox="0 0 24 24"><path d="M12 5v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -110,9 +115,9 @@
   <section class="scene scene-names" id="sceneNames">
     <h1 class="royal-name" id="groomName" data-name="groom">العريس</h1>
     <div class="names-amp">
-      <img src="assets/hummingbird-left.webp" alt="" class="names-amp-bird" aria-hidden="true">
+      <img src="assets/hummingbird-left-crop.webp" alt="" class="names-amp-bird" aria-hidden="true">
       <img src="assets/olive-branch.webp" alt="" class="names-amp-ornament">
-      <img src="assets/hummingbird-right.webp" alt="" class="names-amp-bird" aria-hidden="true">
+      <img src="assets/hummingbird-right-crop.webp" alt="" class="names-amp-bird" aria-hidden="true">
     </div>
     <h1 class="royal-name" id="brideName" data-name="bride">العروس</h1>
     <p class="names-date" id="namesDate"></p>
@@ -120,12 +125,12 @@
   </section>
 
   <section class="scene scene-countdown" id="sceneCountdown">
-    <h2 class="scene-title">ما تبقّى على الفرح</h2>
-    <div class="cd-grid">
-      <div class="cd-cell"><span class="cd-num" id="cdD">٠٠</span><span class="cd-label">يوم</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cdH">٠٠</span><span class="cd-label">ساعة</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cdM">٠٠</span><span class="cd-label">دقيقة</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cdS">٠٠</span><span class="cd-label">ثانية</span></div>
+    <h2 class="scene-title" id="cdTitle">ما تبقّى على الفرح</h2>
+    <div class="cd-grid" id="cdGrid">
+      <div class="cd-cell"><span class="cd-num" id="cdD">00</span><span class="cd-label">يوم</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cdH">00</span><span class="cd-label">ساعة</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cdM">00</span><span class="cd-label">دقيقة</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cdS">00</span><span class="cd-label">ثانية</span></div>
     </div>
   </section>
 
@@ -139,10 +144,13 @@
     <p class="venue-hall" id="venueHall"></p>
     <p class="venue-city" id="venueCity"></p>
     <div class="venue-map-frame">
-      <img class="map-corner map-corner--tr" src="assets/corner-right-up.webp" alt="" aria-hidden="true">
-      <img class="map-corner map-corner--bl" src="assets/corner-left-down.webp" alt="" aria-hidden="true">
-      <iframe id="venueMap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة القاعة"></iframe>
+      <iframe id="venueMap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة القاعة" tabindex="-1"></iframe>
+      <!-- Covers the map so it doesn't catch scrolling; tapping it opens directions -->
+      <a class="map-link" data-directions target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <svg viewBox="0 0 24 32"><path d="M12 0a12 12 0 0 0-12 12c0 9 12 20 12 20s12-11 12-20a12 12 0 0 0-12-12z" fill="#7A5E15"/><circle cx="12" cy="12" r="4.6" fill="#FBF6EA"/></svg>
+      </a>
     </div>
+    <a class="btn" data-directions target="_blank" rel="noopener noreferrer">الاتجاهات إلى القاعة</a>
   </section>
 
   <section class="scene scene-closing" id="sceneClosing">
@@ -167,7 +175,7 @@
 <script src="js/guard.js?v=1786552964"></script>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/config.js?v=1786552966"></script>
-<script src="js/main.js?v=1786552965"></script>
+<script src="js/config.js?v=1786552967"></script>
+<script src="js/main.js?v=1786552967"></script>
 </body>
 </html>

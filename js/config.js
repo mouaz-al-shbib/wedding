@@ -14,23 +14,30 @@ const CONFIG = {
     brideFather: "(اسم والد العروس)"
   },
 
-  // Countdown target (ISO 8601 with time zone) and the date as displayed.
+  // Start and end of the wedding (ISO 8601 with time zone), used by the
+  // countdown, and the date as displayed.
   weddingISO: "2027-09-03T13:00:00+03:00",
-  dateDisplay: "03.09.2027",
+  weddingEndISO: "2027-09-03T17:30:00+03:00",
+  dateDisplay: "الجمعة 3 أيلول 2027",
 
-  // One venue per page. "map" is a Google Maps embed link: q=latitude,longitude.
+  // Replace the countdown during and after the wedding.
+  duringMessage: "بدأ الفرح",
+  afterMessage: "تم الزفاف بحمد الله",
+
+  // One venue per page. "location" is "latitude,longitude" and is used
+  // for both the map and the directions button.
   venues: {
     men: {
-      timeDisplay: "الساعة 01:30 ظهرًا",
+      timeDisplay: "الساعة 1:30 ظهرًا",
       hall: "(اسم صالة الرجال)",
       city: "دمشق، سوريا",
-      map: "https://www.google.com/maps?q=33.5138,36.2765&z=16&output=embed"
+      location: "33.5138,36.2765"
     },
     women: {
-      timeDisplay: "الساعة 01:00 ظهرًا",
+      timeDisplay: "الساعة 1:00 ظهرًا",
       hall: "(اسم صالة النساء)",
       city: "دمشق، سوريا",
-      map: "https://www.google.com/maps?q=33.5138,36.2765&z=16&output=embed"
+      location: "33.5138,36.2765"
     }
   },
 
@@ -38,14 +45,14 @@ const CONFIG = {
   schedule: {
     men: [
       { time: "الجمعة", title: "صلاة الجمعة", desc: "في مساجد المدينة" },
-      { time: "١:٣٠",   title: "الاستقبال",   desc: "في صالة الرجال، مباشرة بعد الصلاة" },
-      { time: "٥:٣٠",   title: "ختام الحفل",  desc: "" }
+      { time: "1:30",   title: "الاستقبال",   desc: "في صالة الرجال، مباشرة بعد الصلاة" },
+      { time: "5:30",   title: "ختام الحفل",  desc: "" }
     ],
     women: [
-      { time: "١٠:٣٠", title: "الانطلاق من بيت العريس",   desc: "" },
-      { time: "١١:٤٥", title: "الانطلاق من بيت العروس",  desc: "" },
-      { time: "١:٠٠",  title: "الاستقبال",           desc: "في صالة النساء" },
-      { time: "٥:٣٠",  title: "ختام الحفل",         desc: "" }
+      { time: "10:30", title: "الانطلاق من بيت العريس",   desc: "" },
+      { time: "11:45", title: "الانطلاق من بيت العروس",  desc: "" },
+      { time: "1:00",  title: "الاستقبال",           desc: "في صالة النساء" },
+      { time: "5:30",  title: "ختام الحفل",         desc: "" }
     ]
   },
 

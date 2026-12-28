@@ -34,7 +34,7 @@ To test on a phone on the same Wi-Fi, open `http://<computer-ip>:8080/men/`.
 
 | To change | Edit |
 |---|---|
-| Names, date, times, venues, maps, schedule, closing note | `js/config.js` |
+| Names, date, times, venues, map locations, schedule, messages | `js/config.js` |
 | Other invitation text | `men/index.html` **and** `women/index.html` |
 | Link preview (title, image, address) | the `og:` and `twitter:` tags in both pages |
 | Colours and fonts | the variables at the top of `css/style.css` |
