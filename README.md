@@ -114,4 +114,5 @@ The code is under the [MIT License](LICENSE): use it, change it and share it fre
 |---|---|
 | Amiri, Cairo and Aref Ruqaa (`fonts/`) | SIL Open Font License 1.1, see the `OFL-*.txt` files in that folder |
 | GSAP and ScrollTrigger (`js/vendor/`) | [GSAP standard license](https://gsap.com/standard-license) |
-| Music, video and pictures (`assets/`) | Included for the demo only, with no license granted. Use your own, or make sure you have the right to use them |
+| Video and pictures (`assets/`) | Free to use, change and share, also in your own invitation |
+| Music (`assets/music-web.m4a`) | Included for the demo only, with no license granted. Use your own, or make sure you have the right to use it |
