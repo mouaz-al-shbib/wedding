@@ -2,6 +2,12 @@
 
 An animated Arabic (right-to-left) wedding invitation website, built with plain HTML, CSS and JavaScript. There is no build step.
 
+> **About this project:** this is the prototype of my own wedding invitation. I am sharing it so that anyone who likes it can use it for their own wedding. The names, date, venues and schedule here are examples, not the real ones.
+
+**Live demo:** [men's invitation](https://mouaz-al-shbib.github.io/wedding/men/) · [women's invitation](https://mouaz-al-shbib.github.io/wedding/women/)
+
+![Preview: illustration of the couple from the invitation](assets/og-preview.jpg)
+
 Guests tap a wax seal to open the invitation, watch a short intro video, then scroll through the invitation text, a countdown, the day's schedule and a map of the venue. Background music starts when the invitation opens.
 
 ## Pages
@@ -11,6 +17,17 @@ Guests tap a wax seal to open the invitation, watch a short intro video, then sc
 | `/men/` | Invitation with the men's venue and schedule |
 | `/women/` | Invitation with the women's venue and schedule |
 | `/` | Blank on purpose, so guests only see the link they were sent |
+
+## Use it for your own wedding
+
+1. Click **Use this template > Create a new repository** at the top of this page, or fork it.
+2. Edit `js/config.js`: names, date, venues, map locations and schedule.
+3. Read the invitation text in `men/index.html` and `women/index.html` and adapt it to your families.
+4. In both pages, replace `https://mouaz-al-shbib.github.io/wedding/` with your own address, so shared links show the right preview.
+5. Replace the music, and any pictures you want to change, in `assets/`. See [License](#license).
+6. Turn on GitHub Pages as described [below](#publish-on-github-pages) and send guests the `/men/` or `/women/` link.
+
+**Privacy:** everything in a public repository, including its history, can be read by anyone, and so can a published page. Decide before your first commit whether you are happy to have real names, dates and places there.
 
 ## Run it locally
 
@@ -45,8 +62,6 @@ To test on a phone on the same Wi-Fi, open `http://<computer-ip>:8080/men/`.
 | Link preview (title, image, address) | the `og:` and `twitter:` tags in both pages |
 | Colours (light and dark mode) and fonts | the variables at the top of `css/style.css` |
 
-The names in this repository are placeholders. Set your own in the `names` block of `js/config.js`. Think twice before publishing real names in a public repository.
-
 The two pages are identical except for their `og:url` tag, so make every text change in both.
 
 Browsers cache files, so guests may see an old version after a change. When you replace a file in `assets/` or `fonts/`, give it a new name or change its `?v=` number where it is used. Do the same for the CSS and JavaScript links in both pages after editing those files.
@@ -60,7 +75,7 @@ css/style.css        All styles
 js/config.js         Event details
 js/main.js           Intro, music, animations and countdown
 js/failsafe.js       Shows the invitation if main.js fails to start
-js/guard.js          Discourages casual copying of images and text
+js/guard.js          Blocks right-click and developer-tools shortcuts (optional)
 js/vendor/           GSAP and ScrollTrigger (animation library)
 assets/, fonts/      Images, video, music and Arabic fonts
 Dockerfile, docker/  nginx image for running the site locally
@@ -71,8 +86,8 @@ Dockerfile, docker/  nginx image for running the site locally
 
 In the repository, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`. The invitations are then at:
 
-- `https://mouaz-al-shbib.github.io/wedding/men/`
-- `https://mouaz-al-shbib.github.io/wedding/women/`
+- `https://<your-username>.github.io/<repository>/men/`
+- `https://<your-username>.github.io/<repository>/women/`
 
 If the repository name changes, update the `og:` and `twitter:` addresses in both pages.
 
@@ -86,3 +101,17 @@ Every push to `main` builds the image, checks that the site works in it and publ
 - Visitors who prefer reduced motion get the invitation without animations.
 - If the video cannot play, the invitation opens by itself.
 - Pages ask search engines not to index them, but anyone with a link can open them.
+
+## Contributing
+
+Bug reports and improvements are welcome: open an issue or a pull request. Please do not include real names or private details of guests.
+
+## License
+
+The code is under the [MIT License](LICENSE): use it, change it and share it freely, and keep the copyright notice. These parts are not covered by it:
+
+| Part | Terms |
+|---|---|
+| Amiri, Cairo and Aref Ruqaa (`fonts/`) | SIL Open Font License 1.1, see the `OFL-*.txt` files in that folder |
+| GSAP and ScrollTrigger (`js/vendor/`) | [GSAP standard license](https://gsap.com/standard-license) |
+| Music, video and pictures (`assets/`) | Included for the demo only, with no license granted. Use your own, or make sure you have the right to use them |

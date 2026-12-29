@@ -4,8 +4,9 @@
  * men/index.html and women/index.html.
  */
 const CONFIG = {
-  // Placeholders: replace them with the real names. Each one fills every
-  // element on the pages with the matching data-name attribute.
+  // All values in this file are examples: replace them with your own.
+  // Each name fills every element on the pages with the matching data-name
+  // attribute.
   names: {
     groom: "العريس",
     bride: "العروس",
